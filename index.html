@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The complete Rise of the FZS public species index: 98 names and their stated threat classifications from five lorebooks.">
+  <title>Rise of the FZS — Species Threat Index</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --page: #110d1a;
+  --surface: #1b1329;
+  --surface-hover: #231934;
+  --ink: #f4f0f7;
+  --muted: #c4bace;
+  --quiet: #a99bb8;
+  --line: #3b2c4d;
+  --gold: #edc274;
+  --rose: #ff8598;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 176px; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.skip-link { position: absolute; left: 20px; top: -100px; z-index: 10; background: var(--surface); padding: 10px 16px; }
+.skip-link:focus { top: 12px; }
+.page { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
+.hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 36px;
+  padding: 52px 0 32px; border-top: 4px solid var(--rose);
+}
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold); font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase;
+}
+h1 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.15; letter-spacing: -.035em; }
+.intro { margin: 14px 0 0; color: var(--muted); max-width: 670px; font-size: 17px; }
+.stat { flex: 0 0 144px; border-left: 1px solid var(--line); padding: 0 0 0 28px; }
+.stat strong { display: block; color: var(--rose); font-size: 64px; line-height: 1; letter-spacing: -.06em; }
+.stat span { display: block; margin-top: 9px; color: var(--quiet); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+.tools { position: sticky; top: 0; z-index: 2; padding: 16px 0; background: var(--page); border-bottom: 1px solid var(--line); }
+.search-line { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.search-wrap { position: relative; flex: 1; min-width: 0; }
+.search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.search-wrap input {
+  width: 100%; height: 48px; padding: 10px 15px; border: 1px solid #5a426f; border-radius: 8px;
+  background: var(--surface); color: var(--ink); font-size: 16px;
+}
+.search-wrap input::placeholder { color: var(--quiet); opacity: 1; }
+.clear {
+  min-height: 48px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--gold); font-weight: 650; cursor: pointer;
+}
+.clear:hover:not(:disabled) { border-color: var(--gold); }
+.clear:disabled { opacity: .5; cursor: default; }
+.browse-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
+.book-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.book-nav a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; min-height: 38px;
+  border: 1px solid var(--line); border-radius: 6px; text-decoration: none;
+  color: var(--ink); font-size: 13px; font-weight: 650;
+}
+.book-nav a span { color: var(--quiet); font-size: 12px; font-weight: 400; }
+.book-nav a:hover { background: var(--surface-hover); border-color: #795f91; }
+.results { margin: 0; font-size: 13px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+main { padding: 10px 0 0; }
+.book { padding-top: 28px; }
+.book-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+.book-heading .eyebrow { font-size: 10px; margin-bottom: 3px; color: var(--quiet); }
+h2 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+.book-count { color: var(--quiet); font-size: 12px; white-space: nowrap; }
+.species-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.species-card {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 14px;
+  padding: 20px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+  break-inside: avoid;
+}
+.ordinal { color: var(--rose); font: 650 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; padding-top: 2px; font-variant-numeric: tabular-nums; }
+h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.threat { margin: 9px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+.threat-label { color: var(--gold); font-weight: 700; }
+.empty { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); text-align: center; padding: 38px 20px; margin-top: 28px; }
+.empty h2 { font-size: 22px; }
+.empty p { color: var(--muted); margin-bottom: 0; }
+footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; margin-top: 38px; padding: 24px 0 38px; border-top: 1px solid var(--line); }
+footer p { margin: 0; max-width: 780px; color: var(--quiet); font-size: 12px; line-height: 1.7; }
+footer a { flex-shrink: 0; font-size: 13px; }
+@media (max-width: 980px) {
+  .results { width: 100%; }
+  html { scroll-padding-top: 196px; }
+  .species-card { padding: 17px; gap: 10px; grid-template-columns: 38px minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .page { width: calc(100% - 32px); }
+  .hero { padding-top: 28px; padding-bottom: 24px; gap: 18px; }
+  .stat { flex-basis: 80px; padding-left: 16px; }
+  .stat strong { font-size: 48px; }
+  .stat span { font-size: 9px; letter-spacing: .08em; }
+  .intro { font-size: 15px; }
+  .eyebrow { font-size: 10px; }
+  .tools { position: static; }
+  html { scroll-padding-top: 20px; }
+  .book-nav { gap: 7px; }
+  .book-nav a { padding: 7px 10px; }
+  .book-nav a span { font-size: 11px; }
+  .species-list { grid-template-columns: 1fr; gap: 10px; }
+  .species-card { padding: 17px 15px; }
+  h3 { font-size: 16px; }
+  .threat { font-size: 15px; }
+  .book { padding-top: 26px; }
+  footer { display: block; }
+  footer a { display: inline-block; margin-top: 16px; }
+}
+@media (max-width: 390px) {
+  .hero { align-items: flex-start; }
+  .stat { flex-basis: 64px; padding-left: 12px; }
+  .stat strong { font-size: 42px; }
+  h1 { font-size: 29px; }
+  .clear { padding: 8px 13px; }
+}
+@media print {
+  :root { color-scheme: light; --ink: #1b1620; --muted: #332a3d; --quiet: #514657; --gold: #4c3215; --rose: #562232; --line: #c6bdca; --surface: #fff; --page: #fff; }
+  body { font-size: 11pt; }
+  .page { width: 100%; }
+  .hero { padding: 20px 0; }
+  h1 { font-size: 28pt; }
+  .tools, .skip-link, footer a { display: none !important; }
+  .book { padding-top: 20px; }
+  .book-heading { break-after: avoid; }
+  .species-list { display: block; }
+  .species-card { margin-bottom: 8px; padding: 10px 12px; }
+  h3 { font-size: 11pt; }
+  .threat { font-size: 10pt; margin-top: 4px; }
+  .ordinal { font-size: 10pt; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#catalogue">Skip to the species index</a>
+<div class="page">
+  <header class="hero" id="top">
+    <div>
+      <p class="eyebrow">Rise of the FZS / Public preview</p>
+      <h1>Species Threat Index</h1>
+      <p class="intro">All 98 species, organized by lorebook. Names and stated threat classifications only.</p>
+    </div>
+    <div class="stat"><strong>98</strong><span>SPECIES ON RECORD</span></div>
+  </header>
+  <div class="tools">
+    <form class="search-line" id="search-form" role="search" hidden>
+      <div class="search-wrap">
+        <label class="search-label" for="species-search">Search by species name, number, or threat classification</label>
+        <input id="species-search" type="search" placeholder="Search name, number, or threat…" autocomplete="off" spellcheck="false" aria-controls="catalogue">
+      </div>
+      <button class="clear" id="clear-search" type="button" disabled>Clear</button>
+    </form>
+    <div class="browse-line">
+      <nav class="book-nav" aria-label="Jump to a lorebook"><a href="#book-1" data-book-link="1">Book 1<span>01–20</span></a><a href="#book-2" data-book-link="2">Book 2<span>21–40</span></a><a href="#book-3" data-book-link="3">Book 3<span>41–60</span></a><a href="#book-4" data-book-link="4">Book 4<span>61–80</span></a><a href="#book-5" data-book-link="5">Book 5<span>81–98</span></a></nav>
+      <p class="results" id="result-count" role="status" aria-live="polite" aria-atomic="true">98 of 98 species</p>
+    </div>
+  </div>
+  <noscript><p>All 98 entries are shown below. Use your browser’s Find function to search this index.</p></noscript>
+  <main id="catalogue">
+    <div class="empty" id="no-results" hidden><h2>No matching species</h2><p>Try another name, number, or threat term, or clear the search to show the full index.</p></div>
+    <section class="book" id="book-1" data-book="1" aria-labelledby="book-heading-1">
+      <div class="book-heading">
+        <div><p class="eyebrow">Species 01–20</p><h2 id="book-heading-1">Lorebook 1</h2></div>
+        <span class="book-count">20 species</span>
+      </div>
+      <ol class="species-list" start="1" role="list">
+        <li class="species-card" id="species-01" value="1" data-number="1">
+          <span class="ordinal">#01</span>
+          <div class="species-text">
+            <h3>Ordinary Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Low individually / High in swarms (Reactive pheromonal horde).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-02" value="2" data-number="2">
+          <span class="ordinal">#02</span>
+          <div class="species-text">
+            <h3>Advanced Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Predator (Neural Hegemony &amp; Systematic Deconstruction Threat)</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-03" value="3" data-number="3">
+          <span class="ordinal">#03</span>
+          <div class="species-text">
+            <h3>Harpie Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Predator (Aerial Interception &amp; Vertical Abduction Threat)</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-04" value="4" data-number="4">
+          <span class="ordinal">#04</span>
+          <div class="species-text">
+            <h3>Plagueur Futa Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Sustained Environmental Hazard (Area Saturation &amp; Contagion Vector)</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-05" value="5" data-number="5">
+          <span class="ordinal">#05</span>
+          <div class="species-text">
+            <h3>Giant Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic: A city scale siege threat capable of total environmental restructuring and mass biological subjugation.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-06" value="6" data-number="6">
+          <span class="ordinal">#06</span>
+          <div class="species-text">
+            <h3>Giant Colony Carrier Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic / Apex: A mobile hive entity capable of mass biological assimilation and landscape scale infection.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-07" value="7" data-number="7">
+          <span class="ordinal">#07</span>
+          <div class="species-text">
+            <h3>Phantom Futa Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High (Phasing psychic-corruption threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-08" value="8" data-number="8">
+          <span class="ordinal">#08</span>
+          <div class="species-text">
+            <h3>Soul Fucking Ecto Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic (Spiritual and existential-corruption threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-09" value="9" data-number="9">
+          <span class="ordinal">#09</span>
+          <div class="species-text">
+            <h3>Maw Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High (Engulfment and internal-corruption threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-10" value="10" data-number="10">
+          <span class="ordinal">#10</span>
+          <div class="species-text">
+            <h3>Hive Queen Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex / Sovereign (Colony-scale strategic and parasitic threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-11" value="11" data-number="11">
+          <span class="ordinal">#11</span>
+          <div class="species-text">
+            <h3>Bloom Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High (Botanical immobilization and biological-transformation threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-12" value="12" data-number="12">
+          <span class="ordinal">#12</span>
+          <div class="species-text">
+            <h3>Womb of Ouroboros Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic / Eldritch (Recursive reality, identity, and temporal-corruption threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-13" value="13" data-number="13">
+          <span class="ordinal">#13</span>
+          <div class="species-text">
+            <h3>Cerebrothot Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High (Neural-rewiring and cranial-remodeling threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-14" value="14" data-number="14">
+          <span class="ordinal">#14</span>
+          <div class="species-text">
+            <h3>Thousand Named Ones Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic (Colossal assimilation and distributed-hive threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-15" value="15" data-number="15">
+          <span class="ordinal">#15</span>
+          <div class="species-text">
+            <h3>Gloomslug Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Medium (Ambush colonization and symbiotic-takeover threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-16" value="16" data-number="16">
+          <span class="ordinal">#16</span>
+          <div class="species-text">
+            <h3>Mushroom Queen Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High (Psychotropic domain and biological-rewiring threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-17" value="17" data-number="17">
+          <span class="ordinal">#17</span>
+          <div class="species-text">
+            <h3>Rotwife Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Medium (Sensory corruption and parasitic-integration threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-18" value="18" data-number="18">
+          <span class="ordinal">#18</span>
+          <div class="species-text">
+            <h3>Hollow Stag Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic / Primal (Deific sensory-overload and biological-imprinting threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-19" value="19" data-number="19">
+          <span class="ordinal">#19</span>
+          <div class="species-text">
+            <h3>Creekwhore Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Medium (Aquatic ambush, respiratory hijacking, and larval-infusion threat).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-20" value="20" data-number="20">
+          <span class="ordinal">#20</span>
+          <div class="species-text">
+            <h3>Sapphire Siren Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High (Adaptive envelopment and multi-channel sensory-overload threat).</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="book" id="book-2" data-book="2" aria-labelledby="book-heading-2">
+      <div class="book-heading">
+        <div><p class="eyebrow">Species 21–40</p><h2 id="book-heading-2">Lorebook 2</h2></div>
+        <span class="book-count">20 species</span>
+      </div>
+      <ol class="species-list" start="21" role="list">
+        <li class="species-card" id="species-21" value="21" data-number="21">
+          <span class="ordinal">#21</span>
+          <div class="species-text">
+            <h3>Mindfuck Siren Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Neurological (Focus on oral dominance, sensory hijacking, and brain rewiring).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-22" value="22" data-number="22">
+          <span class="ordinal">#22</span>
+          <div class="species-text">
+            <h3>Pleasure Swarm Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Swarm (Focus on full body coverage, micro penetration, and relentless overstimulation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-23" value="23" data-number="23">
+          <span class="ordinal">#23</span>
+          <div class="species-text">
+            <h3>Grand Orgasmic Bloom Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Parasitic (Focus on mammary/duct rewiring, synchronized ecstasy, and hive mind lactation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-24" value="24" data-number="24">
+          <span class="ordinal">#24</span>
+          <div class="species-text">
+            <h3>Double Pump Milker Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Symbiotic (Focus on viral recycling, semen enrichment, and permanent biological restructuring).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-25" value="25" data-number="25">
+          <span class="ordinal">#25</span>
+          <div class="species-text">
+            <h3>Empress Facehugger Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Alpha (Focus on primal dominance, pheromonal hijacking, and total physical conquest).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-26" value="26" data-number="26">
+          <span class="ordinal">#26</span>
+          <div class="species-text">
+            <h3>Spineback Mount Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Reptilian (Focus on venomous knotting, rhythmic stimulation, and auditory disorientation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-27" value="27" data-number="27">
+          <span class="ordinal">#27</span>
+          <div class="species-text">
+            <h3>Silk Strider Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Arachnid (Focus on multi point penetration, silk vibration, and neurological tuning).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-28" value="28" data-number="28">
+          <span class="ordinal">#28</span>
+          <div class="species-text">
+            <h3>Carrion Devourer Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Serpentine (Focus on hyper sensitivity, multi point penetration, and neurological consumption).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-29" value="29" data-number="29">
+          <span class="ordinal">#29</span>
+          <div class="species-text">
+            <h3>Slaad Seductress Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Amphibian (Focus on aphrodisiac saliva, rhythmic tongue invasions, and liquid euphoria).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-30" value="30" data-number="30">
+          <span class="ordinal">#30</span>
+          <div class="species-text">
+            <h3>Mindflayer Succubus Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Psionic (Focus on neural reprogramming, sensory hijacking, and subconscious colonization).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-31" value="31" data-number="31">
+          <span class="ordinal">#31</span>
+          <div class="species-text">
+            <h3>Hellhound Alpha Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Canine (Focus on pack coordination, dual knotting, and molten, addictive breeding).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-32" value="32" data-number="32">
+          <span class="ordinal">#32</span>
+          <div class="species-text">
+            <h3>Minotaur Matriarch Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Bovine (Focus on massive scale, piston like thrusting, and scalding, overwhelming breeding).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-33" value="33" data-number="33">
+          <span class="ordinal">#33</span>
+          <div class="species-text">
+            <h3>Poltergeist Gangbang Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Ethereal (Focus on invisible multi penetration, environmental manipulation, and ectoplasmic euphoria).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-34" value="34" data-number="34">
+          <span class="ordinal">#34</span>
+          <div class="species-text">
+            <h3>Echoes Nurse Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Spectral (Focus on phasing, nerve direct stimulation, and bypassing physical barriers).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-35" value="35" data-number="35">
+          <span class="ordinal">#35</span>
+          <div class="species-text">
+            <h3>Lamia Twin Tail Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Serpentine (Focus on constriction, dual shafted penetration, and egg laying).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-36" value="36" data-number="36">
+          <span class="ordinal">#36</span>
+          <div class="species-text">
+            <h3>Rat Queen Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Swarm Sovereign (Focus on coordinated vermin castes, multi organism gangbangs, venomous overstimulation, and pleasure inducing plague).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-37" value="37" data-number="37">
+          <span class="ordinal">#37</span>
+          <div class="species-text">
+            <h3>Locker Mimic Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Mimic (Focus on entrapment, internal massage, and communal gangbangs).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-38" value="38" data-number="38">
+          <span class="ordinal">#38</span>
+          <div class="species-text">
+            <h3>Ant Colony Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Extreme / Swarm Hive (Focus on synchronized breeding, genetic rewriting, and larval incubation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-39" value="39" data-number="39">
+          <span class="ordinal">#39</span>
+          <div class="species-text">
+            <h3>Luna Moth Seductress Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Ethereal (Focus on hypnotic seduction, dual shafted breeding, and total biological metamorphosis).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-40" value="40" data-number="40">
+          <span class="ordinal">#40</span>
+          <div class="species-text">
+            <h3>Blackout Wraith Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Extreme / Apex (Focus on sensory deprivation, total body milking, and neurological hijacking).</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="book" id="book-3" data-book="3" aria-labelledby="book-heading-3">
+      <div class="book-heading">
+        <div><p class="eyebrow">Species 41–60</p><h2 id="book-heading-3">Lorebook 3</h2></div>
+        <span class="book-count">20 species</span>
+      </div>
+      <ol class="species-list" start="41" role="list">
+        <li class="species-card" id="species-41" value="41" data-number="41">
+          <span class="ordinal">#41</span>
+          <div class="species-text">
+            <h3>Gator Alpha Fuckbeast Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Alpha (Focus on brute strength, primal breeding rituals, and infectious reptilian cum).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-42" value="42" data-number="42">
+          <span class="ordinal">#42</span>
+          <div class="species-text">
+            <h3>Sister Penitent Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Moderate / Seductress (Focus on psychological play, teasing, and &quot;sacred&quot; gangbangs).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-43" value="43" data-number="43">
+          <span class="ordinal">#43</span>
+          <div class="species-text">
+            <h3>Dweller Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Stalker (Focus on psychological manipulation, hypnotic vocalization, and inescapable tactile strength).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-44" value="44" data-number="44">
+          <span class="ordinal">#44</span>
+          <div class="species-text">
+            <h3>Dominatrix Prison Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Elite / Commander (Focus on psychological domination, brute force, and overwhelming physical fullness).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-45" value="45" data-number="45">
+          <span class="ordinal">#45</span>
+          <div class="species-text">
+            <h3>Burrower Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Ambush (Focus on sudden takedowns, subterranean positioning, and intense, forced fullness).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-46" value="46" data-number="46">
+          <span class="ordinal">#46</span>
+          <div class="species-text">
+            <h3>The Wasp Queen (Sanguine Apex Sovereign)</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Elite / Aerial Dominatrix.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-47" value="47" data-number="47">
+          <span class="ordinal">#47</span>
+          <div class="species-text">
+            <h3>Abandoned House Ambush Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Environmental Trappers (Focus on sudden verticality, unexpected penetrative strikes, and structural ambushes).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-48" value="48" data-number="48">
+          <span class="ordinal">#48</span>
+          <div class="species-text">
+            <h3>Ceiling Slaver Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex / Biomechanical Trap (Focus on multi point penetration, sensory drowning, and environmental assimilation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-49" value="49" data-number="49">
+          <span class="ordinal">#49</span>
+          <div class="species-text">
+            <h3>Velvet Mimic Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Deceptive Infiltrator (Focus on psychological manipulation, anatomical adaptation, and predatory mimicry).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-50" value="50" data-number="50">
+          <span class="ordinal">#50</span>
+          <div class="species-text">
+            <h3>Astral Ghost Jelly Leviathan Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic / Colossal Harvester (Focus on mass abduction, public exposure, and multi entity violation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-51" value="51" data-number="51">
+          <span class="ordinal">#51</span>
+          <div class="species-text">
+            <h3>Crimson Foxfire Feral Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Feral Magical Corruption (Focus on physical domination, verbal degradation, and primal instinct).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-52" value="52" data-number="52">
+          <span class="ordinal">#52</span>
+          <div class="species-text">
+            <h3>Musca Parasite Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Swarm Parasite (Focus on total orifice saturation, parasitic incubation, and internal violation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-53" value="53" data-number="53">
+          <span class="ordinal">#53</span>
+          <div class="species-text">
+            <h3>Somnus Shroud Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High / Deceptive Environmental (Focus on entrapment, chemical manipulation, and sensory hijacking).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-54" value="54" data-number="54">
+          <span class="ordinal">#54</span>
+          <div class="species-text">
+            <h3>Cerulean Slime Shell Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Ambush Entrapment (Focus on isolation, chemical subjugation, and multi appendage violation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-55" value="55" data-number="55">
+          <span class="ordinal">#55</span>
+          <div class="species-text">
+            <h3>Aether Mistress Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic / Reality Warping (Focus on dimensional displacement, phasing penetration, and mass abduction).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-56" value="56" data-number="56">
+          <span class="ordinal">#56</span>
+          <div class="species-text">
+            <h3>The Myriad Genesis Mother (The Chimera Queen)</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Omega / Existential Apex Threat (Focus on adaptive biology, genetic theft, and omni mutation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-57" value="57" data-number="57">
+          <span class="ordinal">#57</span>
+          <div class="species-text">
+            <h3>The Oneiric Mirage Sovereign Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Absolute / Psychic Reality Collapse (Focus on subconscious manifestation, neural hijacking, and voluntary surrender).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-58" value="58" data-number="58">
+          <span class="ordinal">#58</span>
+          <div class="species-text">
+            <h3>The Ooze Gate Siren Slime Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Medium High / Seductive Parasitic (Focus on deception, sensory manipulation, and internal infestation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-59" value="59" data-number="59">
+          <span class="ordinal">#59</span>
+          <div class="species-text">
+            <h3>The Velvet Echo Symbiote Futa zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Low (Non Hostile) to High (Psychic/Sensory Overload).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-60" value="60" data-number="60">
+          <span class="ordinal">#60</span>
+          <div class="species-text">
+            <h3>The Astral Psyche Wisp Symbiote Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Transcendent / Identity Collapse Threat (Focus on spiritual violation, neural mirroring, and consciousness fusion).</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="book" id="book-4" data-book="4" aria-labelledby="book-heading-4">
+      <div class="book-heading">
+        <div><p class="eyebrow">Species 61–80</p><h2 id="book-heading-4">Lorebook 4</h2></div>
+        <span class="book-count">20 species</span>
+      </div>
+      <ol class="species-list" start="61" role="list">
+        <li class="species-card" id="species-61" value="61" data-number="61">
+          <span class="ordinal">#61</span>
+          <div class="species-text">
+            <h3>The Somnambulist Archon Futa Zombie Entity</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic Level Reality Warper / Dreamscape Collapse.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-62" value="62" data-number="62">
+          <span class="ordinal">#62</span>
+          <div class="species-text">
+            <h3>The Somnus Lantern Bearer (Harvester of the Deep Sleep)</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Stalker / Dimensional Gatekeeper (Focus on sedation, abduction, and total loss of autonomy).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-63" value="63" data-number="63">
+          <span class="ordinal">#63</span>
+          <div class="species-text">
+            <h3>The Codex Conjurer (The Curator of Carnal Realms)</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High / Reality Warping Summoner.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-64" value="64" data-number="64">
+          <span class="ordinal">#64</span>
+          <div class="species-text">
+            <h3>The Sanguine Apex Saurian Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Primal Apex Predator.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-65" value="65" data-number="65">
+          <span class="ordinal">#65</span>
+          <div class="species-text">
+            <h3>The Speculum of Biological Optimization (Station 734) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Systemic / Processing Horror.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-66" value="66" data-number="66">
+          <span class="ordinal">#66</span>
+          <div class="species-text">
+            <h3>The Synaptic Sower (The Neural Harbinger) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Stalker / Dimensional Transporter.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-67" value="67" data-number="67">
+          <span class="ordinal">#67</span>
+          <div class="species-text">
+            <h3>The Xeno Mycelial Hive World (The Gestating Biome) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Planetary Level Ecological Threat.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-68" value="68" data-number="68">
+          <span class="ordinal">#68</span>
+          <div class="species-text">
+            <h3>The Domus Carnalis (The Living Manse) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Environmental Apex / Territorial Intelligence.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-69" value="69" data-number="69">
+          <span class="ordinal">#69</span>
+          <div class="species-text">
+            <h3>The Fractal Sybarite (The Geometric Siphon) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Reality Level Mathematical Threat.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-70" value="70" data-number="70">
+          <span class="ordinal">#70</span>
+          <div class="species-text">
+            <h3>The Void Fang Lycanthropic Alpha Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Catastrophic (Feral Reality Bender).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-71" value="71" data-number="71">
+          <span class="ordinal">#71</span>
+          <div class="species-text">
+            <h3>The Gilded Ossuary of Hanging Ecstasy Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Environmental Apex / Mass Assimilation Zone.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-72" value="72" data-number="72">
+          <span class="ordinal">#72</span>
+          <div class="species-text">
+            <h3>The Mimic Drone Apex (The Memory Parasite) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Psychic Stalker / Hive Scout.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-73" value="73" data-number="73">
+          <span class="ordinal">#73</span>
+          <div class="species-text">
+            <h3>The Chitinous Pipe Crawler (The Sanguine Vermin Broodmaster) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High (Ambush Predator / Parasitic Broodmaster / Forward Scout).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-74" value="74" data-number="74">
+          <span class="ordinal">#74</span>
+          <div class="species-text">
+            <h3>The Kethari Flesh Weavers (The Sculptors of Ecstasy) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Biological Dominatrix / Somatic Alchemist.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-75" value="75" data-number="75">
+          <span class="ordinal">#75</span>
+          <div class="species-text">
+            <h3>The Astrum Sybils (The Celestial Weavers) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Arcane Dominatrix / Reality Warper.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-76" value="76" data-number="76">
+          <span class="ordinal">#76</span>
+          <div class="species-text">
+            <h3>The Myco Porcine Sunderer (The Fungal Glutton) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Grazer / Biological Devourer.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-77" value="77" data-number="77">
+          <span class="ordinal">#77</span>
+          <div class="species-text">
+            <h3>Lady Sybaris, The Domestic Void Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic Apex / Omnipotent Dominatrix.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-78" value="78" data-number="78">
+          <span class="ordinal">#78</span>
+          <div class="species-text">
+            <h3>The Dirge of Delirium (The Ecstatic Banshee) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Crowd Control / Chaos Agent.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-79" value="79" data-number="79">
+          <span class="ordinal">#79</span>
+          <div class="species-text">
+            <h3>The Sanguine Bloom Leech (The Hemorrhagic Maw) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Stalker / Interdimensional Apex Predator.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-80" value="80" data-number="80">
+          <span class="ordinal">#80</span>
+          <div class="species-text">
+            <h3>The Viscous Void Slug (The Mucus Marauder) Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Medium / Restraint Specialist.</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="book" id="book-5" data-book="5" aria-labelledby="book-heading-5">
+      <div class="book-heading">
+        <div><p class="eyebrow">Species 81–98</p><h2 id="book-heading-5">Lorebook 5</h2></div>
+        <span class="book-count">18 species</span>
+      </div>
+      <ol class="species-list" start="81" role="list">
+        <li class="species-card" id="species-81" value="81" data-number="81">
+          <span class="ordinal">#81</span>
+          <div class="species-text">
+            <h3>Azurea, The Glaucus Wanderer Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic Wanderer / Harbinger of Bliss.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-82" value="82" data-number="82">
+          <span class="ordinal">#82</span>
+          <div class="species-text">
+            <h3>Tidemother Syrenis, The Storm of Dark Tides Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">World Class Catastrophe / Brood Mother.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-83" value="83" data-number="83">
+          <span class="ordinal">#83</span>
+          <div class="species-text">
+            <h3>Sister Vespera, The Veiled Confessor Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic Intelligence / Interrogator Supreme.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-84" value="84" data-number="84">
+          <span class="ordinal">#84</span>
+          <div class="species-text">
+            <h3>The Codex of Chittering Delights Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">High (Magical Ambush / Triad Violation).</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-85" value="85" data-number="85">
+          <span class="ordinal">#85</span>
+          <div class="species-text">
+            <h3>Caelum, The Storm Witch Archmage Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic Archmage / Weather Warping Dominatrix.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-86" value="86" data-number="86">
+          <span class="ordinal">#86</span>
+          <div class="species-text">
+            <h3>War Chief Gorefang, The Swine Queen of Conquest Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Predator / Tribal Dominatrix.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-87" value="87" data-number="87">
+          <span class="ordinal">#87</span>
+          <div class="species-text">
+            <h3>Xalathra, The Sphinx of Shattered Truths Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Guardian of Forbidden Knowledge / Eternal Tormentor.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-88" value="88" data-number="88">
+          <span class="ordinal">#88</span>
+          <div class="species-text">
+            <h3>The Ink Veined Automaton, Harbinger of Porcelain Ruin Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Sentient Viral Vector / Aesthetic Predator.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-89" value="89" data-number="89">
+          <span class="ordinal">#89</span>
+          <div class="species-text">
+            <h3>The Umbral Glissandi, The Serpentine Pack of Ecstatic Ruin Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Eldritch Apex Predator / Neural Parasite Swarm.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-90" value="90" data-number="90">
+          <span class="ordinal">#90</span>
+          <div class="species-text">
+            <h3>Harbingers of the Spliced Genesis: The Gene Wrought Harbingers Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Evolutionary Engineer / Sentient Biological Laboratory</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-91" value="91" data-number="91">
+          <span class="ordinal">#91</span>
+          <div class="species-text">
+            <h3>The Parity Wisp: Celestial Agent of Genetic Equilibrium Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Transcendent Singularity / Mythic Harbinger.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-92" value="92" data-number="92">
+          <span class="ordinal">#92</span>
+          <div class="species-text">
+            <h3>The Caelum Leviathan, Celestial Orgasm Engine Sky Whale Zombie Futa Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Ecstatic Biome / Cosmic Wanderer.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-93" value="93" data-number="93">
+          <span class="ordinal">#93</span>
+          <div class="species-text">
+            <h3>Crimson Phantom Veil, The Abyssal Neural Siren Futa Phantom Jelly Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Ethereal Apex Predator / Neural Saboteur.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-94" value="94" data-number="94">
+          <span class="ordinal">#94</span>
+          <div class="species-text">
+            <h3>Azure Glaucus Bloom, The Luminous Siren of the Prismatic Void Futanari Siren Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Sensory Predator / Ethereal Neural Siren.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-95" value="95" data-number="95">
+          <span class="ordinal">#95</span>
+          <div class="species-text">
+            <h3>Brackish Hydra Kin, The Swarm of Synchronized Overload Futa Serpentine Abomination Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Multi Point Violator / Viral Overload Vector.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-96" value="96" data-number="96">
+          <span class="ordinal">#96</span>
+          <div class="species-text">
+            <h3>Murmurous Delphinoid Pod, The Sonic Harbingers of Ecstatic Subjugation Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Apex Pack Hunter / Neural Tactician.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-97" value="97" data-number="97">
+          <span class="ordinal">#97</span>
+          <div class="species-text">
+            <h3>Ink Veined Octopoid, The Midnight Tide Seductress Cephalopod Futa Zombie Species</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Ambush Predator / Neural Vector.</span></p>
+          </div>
+        </li>
+        <li class="species-card" id="species-98" value="98" data-number="98">
+          <span class="ordinal">#98</span>
+          <div class="species-text">
+            <h3>Aethelgard, The Geometric Singularity   Trans Dimensional Elder God Entity</h3>
+            <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Cosmic Singularity / Reality Bending Entity</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <p>Source: Species Lorebooks 1–5. Names and threat classifications retain the source wording and order, including the qualifiers written into each threat field. No full creature descriptions or additional lore are included.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const input = document.getElementById('species-search');
+  const clear = document.getElementById('clear-search');
+  const status = document.getElementById('result-count');
+  const empty = document.getElementById('no-results');
+  const form = document.getElementById('search-form');
+  const normalize = value => value.toLocaleLowerCase('en').replace(/\s+/g, ' ').trim();
+  const books = Array.from(document.querySelectorAll('.book')).map(section => ({
+    section,
+    nav: document.querySelector('[data-book-link="' + section.dataset.book + '"]'),
+    count: section.querySelector('.book-count'),
+    entries: Array.from(section.querySelectorAll('.species-card')).map(card => ({
+      card,
+      number: Number(card.dataset.number),
+      text: normalize(card.querySelector('h3').textContent + ' ' + card.querySelector('.threat-value').textContent)
+    }))
+  }));
+  const total = books.reduce((sum, book) => sum + book.entries.length, 0);
+  function filter() {
+    const query = normalize(input.value);
+    const numberQuery = /^#?\d{1,2}$/.test(query) ? Number(query.replace('#', '')) : null;
+    const words = query.split(' ').filter(Boolean);
+    let visibleTotal = 0;
+    for (const book of books) {
+      let visible = 0;
+      for (const entry of book.entries) {
+        const match = numberQuery !== null ? entry.number === numberQuery : words.every(word => entry.text.includes(word));
+        entry.card.hidden = !match;
+        if (match) visible += 1;
+      }
+      book.section.hidden = visible === 0;
+      book.nav.hidden = visible === 0;
+      book.count.textContent = query ? visible + ' of ' + book.entries.length + ' shown' : book.entries.length + ' species';
+      visibleTotal += visible;
+    }
+    status.textContent = visibleTotal + ' of ' + total + ' species';
+    empty.hidden = visibleTotal !== 0;
+    clear.disabled = query.length === 0;
+  }
+  input.addEventListener('input', filter);
+  input.addEventListener('search', filter);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { input.value = ''; filter(); }
+  });
+  clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+  form.addEventListener('submit', event => event.preventDefault());
+  form.hidden = false;
+  filter();
+})();
+</script>
+</body>
+</html>
