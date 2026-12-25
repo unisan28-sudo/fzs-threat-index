@@ -372,6 +372,28 @@ footer a { flex-shrink: 0; font-size: 13px; }
           <div class="species-text">
             <h3>Phantom Futa Species</h3>
             <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High (Phasing psychic-corruption threat).</span></p>
+            <div class="recording">
+              <audio controls preload="none" src="audio/phantom.mp3" aria-label="Phantom recording"></audio>
+              <div class="clip-player" hidden>
+                <button class="clip-toggle" type="button" aria-label="Play Phantom recording">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M7 4v16l13-8z"/></svg>
+                </button>
+                <div class="clip-seek">
+                  <svg aria-hidden="true" viewBox="0 0 336 30" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="clip-progress-07">
+                        <stop offset="0" stop-color="var(--rose)"/>
+                        <stop offset="0" stop-color="#a99bb8"/>
+                      </linearGradient>
+                    </defs>
+                    <path stroke="url(#clip-progress-07)" stroke-width="2.3" stroke-linecap="round" d="M2 12v6M6 4v22M10 5v20M14 11v8M18 4v22M22 5v20M26 11v8M30 4v22M34 5v20M38 10v10M42 4v22M46 5v20M50 9v12M54 4v22M58 5v20M62 8v14M66 4v22M70 6v18M74 4v22M78 4v22M82 5v20M86 3v24M90 4v22M94 6v18M98 4v22M102 4v22M106 4v22M110 5v20M114 5v20M118 3v24M122 4v22M126 3v24M130 4v22M134 4v22M138 5v20M142 3v24M146 5v20M150 5v20M154 4v22M158 5v20M162 3v24M166 4v22M170 4v22M174 4v22M178 3v24M182 4v22M186 3v24M190 3v24M194 3v24M198 3v24M202 3v24M206 3v24M210 3v24M214 3v24M218 3v24M222 4v22M226 3v24M230 3v24M234 3v24M238 2v26M242 3v24M246 2v26M250 3v24M254 3v24M258 3v24M262 2v26M266 3v24M270 1v28M274 1v28M278 7v16M282 4v22M286 5v20M290 7v16M294 4v22M298 5v20M302 4v22M306 5v20M310 8v14M314 5v20M318 5v20M322 9v12M326 4v22M330 7v16M334 14v2"/>
+                  </svg>
+                  <input type="range" aria-label="Seek Phantom recording" min="0" max="30" step="0.1" value="0">
+                </div>
+                <span class="clip-time" aria-hidden="true">0:30</span>
+              </div>
+              <a href="audio/phantom.mp3" hidden>Open the 30-second recording</a>
+            </div>
           </div>
         </li>
         <li class="species-card" id="species-08" value="8" data-number="8">
