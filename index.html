@@ -488,6 +488,28 @@ footer a { flex-shrink: 0; font-size: 13px; }
           <div class="species-text">
             <h3>Bloom Futa Zombie Species</h3>
             <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Very High (Botanical immobilization and biological-transformation threat).</span></p>
+            <div class="recording">
+              <audio controls preload="none" src="audio/bloom.wav" aria-label="Bloom recording"></audio>
+              <div class="clip-player" hidden>
+                <button class="clip-toggle" type="button" aria-label="Play Bloom recording">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M7 4v16l13-8z"/></svg>
+                </button>
+                <div class="clip-seek">
+                  <svg aria-hidden="true" viewBox="0 0 336 30" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="clip-progress-11">
+                        <stop offset="0" stop-color="var(--rose)"/>
+                        <stop offset="0" stop-color="#a99bb8"/>
+                      </linearGradient>
+                    </defs>
+                    <path stroke="url(#clip-progress-11)" stroke-width="2.3" stroke-linecap="round" d="M2 10v10M6 8v14M10 8v14M14 8v14M18 4v22M22 5v20M26 6v18M30 7v16M34 4v22M38 7v16M42 4v22M46 3v24M50 4v22M54 5v20M58 5v20M62 4v22M66 3v24M70 6v18M74 4v22M78 2v26M82 5v20M86 4v22M90 3v24M94 4v22M98 4v22M102 4v22M106 5v20M110 5v20M114 5v20M118 3v24M122 3v24M126 5v20M130 5v20M134 4v22M138 3v24M142 3v24M146 4v22M150 4v22M154 3v24M158 3v24M162 3v24M166 4v22M170 3v24M174 3v24M178 3v24M182 5v20M186 5v20M190 3v24M194 3v24M198 4v22M202 4v22M206 2v26M210 2v26M214 3v24M218 3v24M222 2v26M226 3v24M230 4v22M234 2v26M238 2v26M242 3v24M246 1v28M250 2v26M254 2v26M258 2v26M262 3v24M266 1v28M270 1v28M274 1v28M278 2v26M282 3v24M286 4v22M290 2v26M294 3v24M298 5v20M302 4v22M306 2v26M310 3v24M314 5v20M318 2v26M322 2v26M326 6v18M330 8v14M334 11v8"/>
+                  </svg>
+                  <input type="range" aria-label="Seek Bloom recording" min="0" max="30" step="0.1" value="0">
+                </div>
+                <span class="clip-time" aria-hidden="true">0:30</span>
+              </div>
+              <a href="audio/bloom.wav" hidden>Open the 30-second recording</a>
+            </div>
           </div>
         </li>
         <li class="species-card" id="species-12" value="12" data-number="12">
