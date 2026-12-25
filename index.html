@@ -198,6 +198,28 @@ footer a { flex-shrink: 0; font-size: 13px; }
           <div class="species-text">
             <h3>Ordinary Futa Zombie Species</h3>
             <p class="threat"><span class="threat-label">Threat:</span> <span class="threat-value">Low individually / High in swarms (Reactive pheromonal horde).</span></p>
+            <div class="recording">
+              <audio controls preload="none" src="audio/ordinary-futa-zombie-horde.m4a" aria-label="Ordinary Futa Zombie Horde recording"></audio>
+              <div class="clip-player" hidden>
+                <button class="clip-toggle" type="button" aria-label="Play Ordinary Futa Zombie Horde recording">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M7 4v16l13-8z"/></svg>
+                </button>
+                <div class="clip-seek">
+                  <svg aria-hidden="true" viewBox="0 0 336 30" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="clip-progress-01">
+                        <stop offset="0" stop-color="var(--rose)"/>
+                        <stop offset="0" stop-color="#a99bb8"/>
+                      </linearGradient>
+                    </defs>
+                    <path stroke="url(#clip-progress-01)" stroke-width="2.3" stroke-linecap="round" d="M2 9v12M6 10v10M10 10v10M14 10v10M18 11v8M22 11v8M26 10v10M30 10v10M34 11v8M38 10v10M42 10v10M46 10v10M50 10v10M54 10v10M58 10v10M62 10v10M66 9v12M70 10v10M74 10v10M78 10v10M82 9v12M86 9v12M90 8v14M94 8v14M98 10v10M102 9v12M106 9v12M110 8v14M114 7v16M118 8v14M122 8v14M126 9v12M130 7v16M134 8v14M138 9v12M142 10v10M146 10v10M150 9v12M154 10v10M158 7v16M162 9v12M166 10v10M170 8v14M174 9v12M178 9v12M182 9v12M186 9v12M190 9v12M194 7v16M198 7v16M202 7v16M206 7v16M210 6v18M214 8v14M218 6v18M222 5v20M226 5v20M230 5v20M234 7v16M238 6v18M242 6v18M246 7v16M250 5v20M254 3v24M258 5v20M262 4v22M266 3v24M270 6v18M274 4v22M278 2v26M282 3v24M286 4v22M290 6v18M294 2v26M298 1v28M302 1v28M306 3v24M310 3v24M314 2v26M318 3v24M322 2v26M326 4v22M330 4v22M334 3v24"/>
+                  </svg>
+                  <input type="range" aria-label="Seek Ordinary Futa Zombie Horde recording" min="0" max="30" step="0.1" value="0">
+                </div>
+                <span class="clip-time" aria-hidden="true">0:30</span>
+              </div>
+              <a href="audio/ordinary-futa-zombie-horde.m4a" hidden>Open the 30-second recording</a>
+            </div>
           </div>
         </li>
         <li class="species-card" id="species-02" value="2" data-number="2">
@@ -978,59 +1000,70 @@ footer a { flex-shrink: 0; font-size: 13px; }
       book.count.textContent = query ? visible + ' of ' + book.entries.length + ' shown' : book.entries.length + ' species';
       visibleTotal += visible;
     }
-    if (clip.closest('.species-card').hidden && !audio.paused) audio.pause();
+    for (const audio of recordings) {
+      if (!audio.paused && audio.closest('.species-card').hidden) audio.pause();
+    }
     status.textContent = visibleTotal + ' of ' + total + ' species';
     empty.hidden = visibleTotal !== 0;
     clear.disabled = query.length === 0;
   }
-  const clip = document.querySelector('#species-28 .recording');
-  const audio = clip.querySelector('audio');
-  const player = clip.querySelector('.clip-player');
-  const toggle = player.querySelector('button');
-  const icon = toggle.querySelector('path');
-  const playIcon = icon.getAttribute('d');
-  const seek = player.querySelector('input');
-  const time = player.querySelector('.clip-time');
-  const stops = player.querySelectorAll('stop');
-  const duration = Number(seek.max);
+  const recordings = document.querySelectorAll('.recording audio');
+  for (const audio of recordings) {
+    const clip = audio.closest('.recording');
+    const label = audio.getAttribute('aria-label');
+    const player = clip.querySelector('.clip-player');
+    const toggle = player.querySelector('button');
+    const icon = toggle.querySelector('path');
+    const playIcon = icon.getAttribute('d');
+    const seek = player.querySelector('input');
+    const time = player.querySelector('.clip-time');
+    const stops = player.querySelectorAll('stop');
+    const duration = Number(seek.max);
 
-  function showProgress() {
-    const position = audio.ended ? 0 : Math.min(audio.currentTime, duration);
-    seek.value = position;
-    seek.setAttribute('aria-valuetext', Math.floor(position) + ' of ' + duration + ' seconds');
-    for (const stop of stops) stop.setAttribute('offset', position / duration);
-    time.textContent = '0:' + String(Math.ceil(duration - position)).padStart(2, '0');
-  }
-  function showPlayback() {
-    const paused = audio.paused || audio.ended;
-    icon.setAttribute('d', paused ? playIcon : 'M5 4h5v16H5zM14 4h5v16h-5z');
-    toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' Carrion Devourer recording');
-    showProgress();
-  }
-  function fallback() {
-    player.hidden = true;
-    audio.controls = true;
-    audio.hidden = false;
-    clip.querySelector('a').hidden = false;
-  }
-  toggle.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
-    } else {
-      audio.pause();
+    function showProgress() {
+      const position = audio.ended ? 0 : Math.min(audio.currentTime, duration);
+      seek.value = position;
+      seek.setAttribute('aria-valuetext', Math.floor(position) + ' of ' + duration + ' seconds');
+      for (const stop of stops) stop.setAttribute('offset', position / duration);
+      time.textContent = '0:' + String(Math.ceil(duration - position)).padStart(2, '0');
     }
-  });
-  seek.addEventListener('input', () => {
-    audio.currentTime = seek.valueAsNumber;
-    showProgress();
-  });
-  audio.addEventListener('timeupdate', showProgress);
-  for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, showPlayback);
-  audio.addEventListener('error', fallback);
-  audio.controls = false;
-  audio.hidden = true;
-  player.hidden = false;
-  showPlayback();
+    function showPlayback() {
+      const paused = audio.paused || audio.ended;
+      icon.setAttribute('d', paused ? playIcon : 'M5 4h5v16H5zM14 4h5v16h-5z');
+      toggle.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + label);
+      showProgress();
+    }
+    function fallback() {
+      player.hidden = true;
+      audio.controls = true;
+      audio.hidden = false;
+      clip.querySelector('a').hidden = false;
+    }
+    toggle.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
+      } else {
+        audio.pause();
+      }
+    });
+    seek.addEventListener('input', () => {
+      audio.currentTime = seek.valueAsNumber;
+      showProgress();
+    });
+    audio.addEventListener('play', () => {
+      if (audio.paused) return;
+      for (const other of recordings) {
+        if (other !== audio && !other.paused) other.pause();
+      }
+    });
+    audio.addEventListener('timeupdate', showProgress);
+    for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, showPlayback);
+    audio.addEventListener('error', fallback);
+    audio.controls = false;
+    audio.hidden = true;
+    player.hidden = false;
+    showPlayback();
+  }
   input.addEventListener('input', filter);
   input.addEventListener('search', filter);
   input.addEventListener('keydown', event => {
